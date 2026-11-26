@@ -167,17 +167,19 @@
             </ul>
           </div>
           <div class="skill-group">
-            <h3>Em projeto</h3>
+            <h3>Em projeto e na faculdade</h3>
             <ul class="chips" data-level="proj">
               <li>Java e Spring Boot</li>
               <li>PostgreSQL</li>
+              <li>MySQL e MongoDB</li>
+              <li>Node.js</li>
               <li>JavaScript, HTML e CSS</li>
               <li>Git e GitHub</li>
               <li>APIs REST</li>
               <li>Python e pandas</li>
               <li>FastAPI e Pydantic</li>
               <li>Docker</li>
-              <li>Next.js</li>
+              <li>Next.js e React</li>
               <li>Cursor, Claude Code e v0</li>
               <li>LLMs via API</li>
             </ul>
@@ -208,7 +210,7 @@
           <article class="proj">
             <header class="proj-head">
               <h3>MFA, AI Macro Fund Allocator</h3>
-              <p class="status" data-state="done">Back-end concluído, interface integrada</p>
+              <p class="status" data-state="done">Concluído, no ar</p>
             </header>
             <div class="proj-body">
               <p>Painel que lê indicadores macroeconômicos do Banco Central e sugere uma carteira por classe de ativo. O princípio do projeto: o LLM interpreta e escreve, o código decide. As regras são determinísticas e a saída do LLM passa por validação com Pydantic, com carteira base e texto fixo como plano B.</p>
@@ -217,22 +219,25 @@
                   <h4>No repositório hoje</h4>
                   <ul>
                     <li>API em FastAPI com dados do Banco Central</li>
-                    <li>Chamadas diretas a LLMs (Gemini e NVIDIA) via httpx, sem biblioteca intermediária por risco de cadeia de suprimentos</li>
-                    <li>Interface em Next.js e Recharts, gerada no v0 e integrada à API</li>
-                    <li>API publicada na nuvem com Docker</li>
+                    <li>Chamadas diretas a LLMs via API, sem biblioteca intermediária por risco de cadeia de suprimentos, com mais de um provedor e plano B se a saída falhar na validação</li>
+                    <li>Interface em Next.js e Recharts, gerada no v0 e integrada à API, com simulador "E se" que roda na API sem LLM</li>
+                    <li>API em Docker publicada no Render e interface publicada na Vercel</li>
+                    <li>README dos dois repositórios com como rodar, decisões e limitações</li>
                   </ul>
                 </div>
                 <div>
-                  <h4>Planejado</h4>
+                  <h4>Limitações documentadas</h4>
                   <ul>
-                    <li>Atualização do README com o passo a passo</li>
-                    <li>Link público da interface</li>
+                    <li>O texto do LLM não tem checagem automática dos números citados</li>
+                    <li>O cache da API é só em memória e se perde quando ela dorme</li>
+                    <li>A interface não tem testes automatizados</li>
                   </ul>
                 </div>
               </div>
-              <p class="notice"><strong>Aviso:</strong> a API roda em plano gratuito e dorme após 15 minutos parada. O primeiro acesso leva de 22 a 25 segundos para acordar. É uma simulação educacional, sem recomendação de investimento.</p>
+              <p class="notice"><strong>Aviso:</strong> a API roda em plano gratuito e dorme após 15 minutos parada. O primeiro acesso leva de 25 a 50 segundos para acordar. É uma simulação educacional, sem recomendação de investimento.</p>
               <p class="made">Desenvolvido com Cursor, tendo o Claude Code como motor, e v0 na interface.</p>
               <p class="links">
+                <a href="https://mfa-ai-macro-fund-allocator.vercel.app" target="_blank" rel="noopener">Ver o painel</a>
                 <a href="https://github.com/jmarcosvm/MFA-AI-macro-fund-allocator-API" target="_blank" rel="noopener">Repositório da API</a>
                 <a href="https://github.com/jmarcosvm/MFA-AI-Macro-Fund-Allocator-Web" target="_blank" rel="noopener">Repositório da interface</a>
               </p>
@@ -250,18 +255,23 @@
                 <div>
                   <h4>No repositório hoje</h4>
                   <ul>
-                    <li>Java, Spring Boot, PostgreSQL e autenticação com JWT</li>
+                    <li>Java 17, Spring Boot, PostgreSQL e autenticação com JWT</li>
+                    <li>Testes no back-end (JUnit, Mockito, Testcontainers e Cucumber)</li>
                     <li>Documentação com UML e BPMN</li>
+                    <li>Publicado em plano gratuito (Vercel, Render e Neon), com conta de demonstração de dados fictícios descrita no README</li>
                   </ul>
                 </div>
                 <div>
                   <h4>Como foi feito</h4>
                   <ul>
-                    <li>Desenvolvi individualmente, com apoio do Claude Code</li>
+                    <li>Projeto em grupo, com apresentação de 4 pessoas; o desenvolvimento técnico foi meu, com apoio do Claude Code. Decisões e revisões foram minhas</li>
+                    <li>Liderei a divisão da apresentação do projeto</li>
                   </ul>
                 </div>
               </div>
+              <p class="notice"><strong>Aviso:</strong> a API roda em plano gratuito e pode levar até 1 minuto para acordar no primeiro acesso. Para testar, use a conta de demonstração do README, com dados fictícios.</p>
               <p class="links">
+                <a href="https://ifo-organizador-financeiro-frontend.vercel.app" target="_blank" rel="noopener">Ver no ar</a>
                 <a href="https://github.com/jmarcosvm/IFO-Organizador-Financeiro" target="_blank" rel="noopener">Repositório</a>
               </p>
             </div>
@@ -273,12 +283,14 @@
               <p class="status" data-state="doing">Em desenvolvimento</p>
             </header>
             <div class="proj-body">
-              <p>Segunda versão do IFO, feita por uma equipe de 5 pessoas. Hoje o repositório está na fase de escopo e protótipo.</p>
+              <p>Segunda versão do IFO, feita por uma equipe de 5 pessoas, das quais 2 programam. Eu cuido do front-end, do banco e da IA, e um colega do back-end e das regras de negócio. Hoje o repositório tem escopo, protótipo e os esqueletos do front-end e do back-end; ainda não há banco conectado nem tela real do produto.</p>
               <div class="split">
                 <div>
                   <h4>No repositório hoje</h4>
                   <ul>
                     <li>Escopo (v3.3) com requisitos RF01 a RF25</li>
+                    <li>Documentação em 8 arquivos, com 22 decisões de arquitetura registradas</li>
+                    <li>Esqueleto do back-end (Express, Zod e testes com Vitest e Supertest) e do front-end (React, Vite e Tailwind, com tema claro e escuro e testes), sem regra de negócio nem tela real</li>
                     <li>Logotipo</li>
                     <li>Protótipo navegável em HTML, CSS e JavaScript, com dados fictícios. Login, 2FA e assistente são simulados e não chamam nenhum modelo de IA</li>
                     <li>Estudo de usabilidade: avaliação heurística e teste com 10 participantes simulados por agentes de IA (92,7% de sucesso nas tarefas, nota SUS média de 71,3). Resultados exploratórios, não substituem teste com pessoas</li>
@@ -287,9 +299,9 @@
                 <div>
                   <h4>Planejado</h4>
                   <ul>
-                    <li>Back-end em Node.js e Express</li>
+                    <li>Regras de negócio no back-end (Node.js e Express)</li>
                     <li>MySQL e MongoDB</li>
-                    <li>Front-end em React com Vite e Tailwind, gráficos com Chart.js</li>
+                    <li>Telas reais do front-end e gráficos com Chart.js</li>
                     <li>2FA por e-mail</li>
                     <li>Assistente piloto com Gemini</li>
                   </ul>
@@ -380,6 +392,31 @@
               <dl class="story">
                 <div><dt>Resultado</dt><dd>A Diretoria elogiou a qualidade e a clareza das informações. O projeto é recente: o time de pessoas está mapeando conversas de carreira e a permanência dos talentos em risco.</dd></div>
                 <div><dt>Limites</dt><dd>Poucos eventos. É taxa histórica do grupo, não probabilidade individual, então serve mais para priorizar do que para prever. Ainda sem validação em período futuro. Algumas categorias são manuais. Quem decide sobre cada pessoa é a área de pessoas.</dd></div>
+              </dl>
+            </div>
+          </details>
+
+          <details class="caso">
+            <summary>
+              <span class="caso-title">
+                <h3>Dez bases em um fluxo e dois dashboards</h3>
+              </span>
+              <span class="caso-cta">Ver como eu fiz</span>
+            </summary>
+            <div class="caso-body">
+              <dl class="story">
+                <div><dt>Problema</dt><dd>As bases de RH eram atualizadas à mão e de forma isolada, com risco de divergência entre elas.</dd></div>
+                <div><dt>O que foi feito</dt><dd>
+                  <p>Unifiquei 10 bases e processos de RH (desligados, ativos, cultura, mobilidade, custos de consultores, sessão logada, entre outros) em um único fluxo com Power Query. Também construí dois dashboards em Power BI com lógica avançada em DAX:</p>
+                  <ul>
+                    <li><strong>Sessão logada.</strong> Ranking dinâmico Top 5 e Top 10 por área, para ver quem está acima ou abaixo da carga horária contratual.</li>
+                    <li><strong>Entrevistas de desligamento.</strong> Motivos, tendência no tempo e diversidade.</li>
+                  </ul>
+                </dd></div>
+                <div><dt>Detalhe que vale contar</dt><dd>Na planilha de sessão logada, criei uma solução parametrizada em Excel: busca pelo texto que delimita o mês e busca por nome parcial. Isso acabou com o erro de correspondência e com a necessidade de baixar uma base nova todo mês.</dd></div>
+                <div><dt>Como a IA entra</dt><dd>Pouco. O trabalho é meu, em Power Query, DAX e Excel. Usei o Claude só para tirar dúvidas, resolver bugs e testar hipóteses.</dd></div>
+                <div><dt>Resultado</dt><dd>Fluxo conectado, menos retrabalho e menos erro.</dd></div>
+                <div><dt>Limites</dt><dd>A atualização não é automática: baixo os dados novos no ambiente da empresa, coloco na pasta e clico em atualizar. Os dashboards ficam na rede, e para atualizar eu baixo, atualizo e subo de novo.</dd></div>
               </dl>
             </div>
           </details>
@@ -532,7 +569,8 @@
           <div>
             <h3>Cursos</h3>
             <ul>
-              <li>Imersão Jornada de Dados (duas edições)</li>
+              <li>Imersão Profissional Jornada de Dados: Data Lake (AWS S3), Python e SQL no Databricks, pipelines e automação com Claude Code e agentes de IA</li>
+              <li>Imersão Jornada de Dados, Control Tower de Gestão de Projetos no Databricks (concluído)</li>
               <li>Google Data Analytics, em andamento: planilhas, SQL, visualização de dados e linguagem R</li>
               <li>Microsoft Office Essencial: Word, Excel, PowerPoint e Power BI</li>
             </ul>
