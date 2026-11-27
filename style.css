@@ -144,6 +144,15 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .menu-toggle { display: none; }
 
+/* Botão de currículo no topo */
+.cv-top {
+  height: 40px; padding: 0 14px; display: flex; align-items: center;
+  border: 1px solid var(--line); border-radius: var(--radius);
+  color: var(--text); text-decoration: none; font-weight: 500; font-size: .95rem;
+  transition: border-color .2s ease, color .2s ease;
+}
+.cv-top:hover { border-color: var(--accent); color: var(--accent); }
+
 /* Menu de currículo */
 .cv-menu { position: relative; }
 .cv-menu summary {
